@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Desain Banner SPMB SMK Muthia Harapan Cicalengka (500 × 100 cm)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5);border-color:#0A3E2D;"></div>
+        <div>
+          <h1 id="brandTitle">Banner SPMB — Tema UI Instagram</h1>
+          <p class="subtitle">SMK Muthia Harapan Cicalengka &bull; 500 × 100 cm &bull; Rasio 5:1 &bull; Logo Resmi HD</p>
+        </div>
+      </div>
+
+      <div class="export-group" role="group" aria-label="Ekspor file siap cetak">
+        <button type="button" class="btn btn-secondary" data-export-png="5000x1000">Unduh PNG Preview (5000×1000)</button>
+        <button type="button" class="btn btn-secondary" data-export-png="10000x2000">Unduh PNG HD (10000×2000 &bull; 51 DPI)</button>
+        <button type="button" class="btn btn-gold" data-export-png="15000x3000">Unduh PNG Cetak 5m HD (15000×3000 &bull; 76 DPI)</button>
+        <button type="button" class="btn btn-primary" id="btnExportSvg">Unduh SVG Vektor (Anti Pecah &bull; 500×100 cm)</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Kontrol tampilan pratinjau">
+      <div class="control-cluster">
+        <span class="control-label">Desain:</span>
+        <div class="segmented design-switcher" role="group" aria-label="Pilih desain banner">
+          <button type="button" class="seg-btn active" data-design="ig" aria-pressed="true">Desain 1: Tema UI Instagram</button>
+          <button type="button" class="seg-btn" data-design="classic" aria-pressed="false">Desain 2: Klasik Modern (Banner Lama)</button>
+          <button type="button" class="seg-btn" data-design="wave" aria-pressed="false">Desain 3: Fresh Wave (Modern)</button>
+        </div>
+      </div>
+
+      <div class="control-cluster">
+        <span class="control-label">Zoom:</span>
+        <div class="segmented" role="group" aria-label="Pilih tingkat zoom">
+          <button type="button" class="seg-btn active" data-zoom="fit" aria-pressed="true">Pas Layar</button>
+          <button type="button" class="seg-btn" data-zoom="100" aria-pressed="false">100%</button>
+          <button type="button" class="seg-btn" data-zoom="150" aria-pressed="false">150%</button>
+          <button type="button" class="seg-btn" data-zoom="200" aria-pressed="false">200%</button>
+        </div>
+      </div>
+
+      <div class="control-cluster toggles">
+        <label class="toggle">
+          <input type="checkbox" id="toggleText" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Tampilkan Teks Banner</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggleGuides">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Panduan Zona (Preview Saja)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggleBleed">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Batas Aman Cetak 5 cm (Preview Saja)</span>
+        </label>
+      </div>
+
+      <div class="status-pill" id="exportStatus" role="status" aria-live="polite">
+        Siap diekspor (Tema UI Instagram)
+      </div>
+    </section>
+
+    <main class="stage-shell">
+      <div class="stage-scroll" id="stageScroll">
+        <div class="stage-frame" id="stageFrame">
+          <canvas id="bannerCanvas" width="2500" height="500" aria-label="Pratinjau datar banner SPMB tema UI Instagram rasio 5 banding 1"></canvas>
+          <div class="overlay-guides" id="overlayGuides" hidden aria-hidden="true"></div>
+          <div class="overlay-bleed" id="overlayBleed" hidden aria-hidden="true">
+            <span class="bleed-tag">Batas Aman Cetak 5 cm (Preview Saja)</span>
+          </div>
+        </div>
+      </div>
+      <div class="stage-caption">
+        <span>Preview HD (min 5000×1000, hingga 7500×1500 saat zoom 150%–200%) &bull; Metadata ukuran fisik 500 × 100 cm otomatis ditanam di PNG.</span>
+        <span>Untuk hasil cetak 5 meter paling tajam &amp; anti pecah di ukuran berapa pun, gunakan <strong>SVG Vektor</strong> atau <strong>PNG 15000×3000 (76 DPI)</strong>.</span>
+      </div>
+    </main>
+
+    <section class="editor-section" aria-labelledby="editorHeading">
+      <div class="spec-header">
+        <div>
+          <h2 id="editorHeading">Edit Teks Banner</h2>
+          <p class="section-note">Semua perubahan langsung tampil di kanvas dan ikut terbawa saat unduh PNG maupun SVG.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnResetText">Reset Teks Default</button>
+      </div>
+      <div class="editor-grid" id="editorGrid"></div>
+    </section>
+
+    <section class="spec-section" aria-labelledby="specHeading">
+      <div class="spec-header">
+        <h2 id="specHeading">Ringkasan Spesifikasi 5 Panel</h2>
+        <div class="swatch-strip" aria-label="Palet warna utama">
+          <span class="swatch"><i style="background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)"></i>Gradasi IG</span>
+          <span class="swatch"><i style="background:#0095F6"></i>Verified</span>
+          <span class="swatch"><i style="background:#0A3E2D"></i>Hijau Utama</span>
+          <span class="swatch"><i style="background:#EAB308"></i>Emas</span>
+          <span class="swatch"><i style="background:#FFFFFF;border:1px solid #cbd5e1"></i>Putih</span>
+        </div>
+      </div>
+      <div class="panel-grid" id="panelGrid"></div>
+    </section>
+  </div>
+
+  <script src="banner-spec.js"></script>
+  <script src="banner-logo.js"></script>
+  <script src="banner-photos.js"></script>
+  <script src="renderer-canvas.js"></script>
+  <script src="renderer-svg.js"></script>
+  <script src="renderer-classic-canvas.js"></script>
+  <script src="renderer-classic-svg.js"></script>
+  <script src="renderer-wave-canvas.js"></script>
+  <script src="renderer-wave-svg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
